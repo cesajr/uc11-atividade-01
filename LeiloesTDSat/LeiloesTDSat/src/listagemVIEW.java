@@ -11,6 +11,8 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author Adm
  */
+import javax.swing.JOptionPane;
+
 public class listagemVIEW extends javax.swing.JFrame {
 
     /**
@@ -219,6 +221,7 @@ public class listagemVIEW extends javax.swing.JFrame {
                 });
             }
         } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao carregar a listagem: " + e.getMessage());
         }
     
     }
