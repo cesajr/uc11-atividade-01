@@ -7,6 +7,9 @@
  *
  * @author Adm
  */
+
+import javax.swing.JOptionPane;
+
 public class cadastroVIEW extends javax.swing.JFrame {
 
     /**
@@ -140,21 +143,44 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
+        String nome = cadastroNome.getText().trim();
+        String valorTexto = cadastroValor.getText().trim();
         String status = "A Venda";
+        if (nome.isEmpty() || valorTexto.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Preencha o nome e o valor do produto.", "Atenção", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        int valor;
+        try {
+            valor = Integer.parseInt(valorTexto);
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Digite um valor numérico válido para o produto.", "Erro de validação", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        ProdutosDTO produto = new ProdutosDTO();
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
+        produto.setValor(valor);
         produto.setStatus(status);
-        
+
         ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+        boolean cadastrou = produtodao.cadastrarProduto(produto);
+
+        if (cadastrou) {
+            JOptionPane.showMessageDialog(this, "Cadastro realizado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocus();
+        } else {
+            JOptionPane.showMessageDialog(this, "Não foi possível realizar o cadastro do produto.", "Erro", JOptionPane.ERROR_MESSAGE);
+        }
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
-        listagemVIEW listagem = new listagemVIEW(); 
+        listagemVIEW listagem = new listagemVIEW();
+        listagem.setLocationRelativeTo(null);
         listagem.setVisible(true);
     }//GEN-LAST:event_btnProdutosActionPerformed
 
