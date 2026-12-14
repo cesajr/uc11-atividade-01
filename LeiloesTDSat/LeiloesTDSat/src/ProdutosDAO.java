@@ -96,6 +96,70 @@ public class ProdutosDAO {
         }
         
         return lista;
-        
     }
+    
+        public boolean venderProduto(int id) {
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return false;
+        }
+
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+
+            int linhasAfetadas = prep.executeUpdate();
+            return linhasAfetadas > 0;
+
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + erro.getMessage());
+            return false;
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + ex.getMessage());
+            }
+        }
+    }
+
+    public ArrayList<ProdutosDTO> listarProdutosVendidos() {
+        ArrayList<ProdutosDTO> vendidos = new ArrayList<>();
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            return vendidos;
+        }
+
+        String sql = "SELECT id, nome, valor, status FROM produtos WHERE status = 'Vendido'";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                vendidos.add(produto);
+            }
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar produtos vendidos: " + erro.getMessage());
+        } finally {
+            try {
+                if (resultset != null) resultset.close();
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + ex.getMessage());
+            }
+        }
+
+        return vendidos;
+    }
+
 }
