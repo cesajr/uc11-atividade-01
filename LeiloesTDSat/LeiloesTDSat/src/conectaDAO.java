@@ -21,9 +21,10 @@ public class conectaDAO {
         Connection conn = null;
 
         try {
+            
             String url = "jdbc:mysql://localhost:3306/atividade1?useSSL=false&serverTimezone=UTC";
-            String usuario = "root";
-            String senha = "admin01";
+            String usuario = System.getenv().getOrDefault("DB_USER", "root");
+            String senha = System.getenv().getOrDefault("DB_PASSWORD", ""); 
             
             conn = DriverManager.getConnection(url, usuario, senha);
 
